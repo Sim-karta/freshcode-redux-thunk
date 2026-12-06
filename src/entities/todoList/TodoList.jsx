@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import classNames from 'classnames'
 import { connect } from 'react-redux'
 import styles from './TodoList.module.scss'
-import { deleteTask, getTasksThunk, updateTask } from '../task/model/tasksSlice'
+import { deleteTask, setTasks, updateTask } from '../task/model/tasksSlice'
 
-const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
+const TodoList = ({ tasks, setTodos, deleteTaskById, updateTaskById }) => {
   useEffect(() => {
     getTasks()
   }, [])
@@ -97,7 +97,7 @@ const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
 const mapStateToProps = ({ tasksList }) => tasksList
 
 const mapDispatchToProps = dispatch => ({
-  getTasks: () => dispatch(getTasksThunk()),
+  setTodos: () => dispatch(setTasks()),
   deleteTaskById: id => dispatch(deleteTask(id)),
   updateTaskById: (id, body) => dispatch(updateTask({ id, body }))
 })
