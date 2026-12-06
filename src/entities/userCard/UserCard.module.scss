@@ -89,16 +89,14 @@
   text-decoration: underline;
 }
 
-.status,
 .error {
   margin: 0 auto 24px;
   text-align: center;
-}
-
-.status {
-  color: #6b7280;
-}
-
-.error {
   color: #b91c1c;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
 }

@@ -97,3 +97,15 @@
   color: #ef4444;
   font-weight: bold;
 }
+
+.error {
+  margin: 0 auto 24px;
+  text-align: center;
+  color: #b91c1c;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
