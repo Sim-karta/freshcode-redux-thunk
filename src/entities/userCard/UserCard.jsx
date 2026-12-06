@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { connect } from 'react-redux'
 import { getUserThunk } from '../user/model/userSlice'
+import { ClipLoader } from 'react-spinners'
 import styles from './UserCard.module.scss'
 
 const UserCard = ({ user, isFetching, error, getUser }) => {
@@ -17,7 +18,11 @@ const UserCard = ({ user, isFetching, error, getUser }) => {
   }
 
   if (isFetching || !user?.name || !user?.login) {
-    return <p className={styles.status}>Loading profile...</p>
+    return (
+      <div className={styles.loader} role='status' aria-label='Loading profile'>
+        <ClipLoader color='#4f46e5' size={40} />
+      </div>
+    )
   }
 
   const fullName = `${user.name.first} ${user.name.last}`
