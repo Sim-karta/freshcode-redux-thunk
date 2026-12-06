@@ -1,13 +1,9 @@
-import { useEffect } from 'react'
-import { connect } from 'react-redux'
-import { getUserThunk } from '../user/model/userSlice'
 import { ClipLoader } from 'react-spinners'
 import styles from './UserCard.module.scss'
+import { useGetUserQuery } from '../user/api/userApi'
 
-const UserCard = ({ user, isFetching, error, getUser }) => {
-  useEffect(() => {
-    getUser()
-  }, [getUser])
+const UserCard = () => {
+  const { data: user, isFetching, error } = useGetUserQuery()
 
   if (error) {
     return (
@@ -60,14 +56,4 @@ const UserCard = ({ user, isFetching, error, getUser }) => {
   )
 }
 
-const mapStateToProps = ({ userCard }) => ({
-  user: userCard.user,
-  isFetching: userCard.isFetching,
-  error: userCard.error
-})
-
-const mapDispatchToProps = dispatch => ({
-  getUser: () => dispatch(getUserThunk())
-})
-
-export default connect(mapStateToProps, mapDispatchToProps)(UserCard)
+export default UserCard
