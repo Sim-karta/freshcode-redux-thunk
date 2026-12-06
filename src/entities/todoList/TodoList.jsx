@@ -1,13 +1,19 @@
 import { useEffect, useState } from 'react'
 import classNames from 'classnames'
 import { connect } from 'react-redux'
+import { ClipLoader } from 'react-spinners'
+import { deleteTask, setTasks, updateTask } from '../task/model/tasksSlice'
 import styles from './TodoList.module.scss'
-import { deleteTask, getTasksThunk, updateTask } from '../task/model/tasksSlice'
+import { useGetTasksQuery } from '../task/api/tasksApi'
 
-const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
+const TodoList = ({ tasks, setTodos, deleteTaskById, updateTaskById }) => {
+  const { data, isFetching, error } = useGetTasksQuery()
+
   useEffect(() => {
-    getTasks()
-  }, [])
+    if (data) {
+      setTodos(data)
+    }
+  }, [data])
 
   const [editingId, setEditingId] = useState(null)
   const [newBody, setNewBody] = useState('')
@@ -17,6 +23,22 @@ const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
       return false
     }
     return new Date(deadline) < new Date()
+  }
+
+  if (error) {
+    return (
+      <p className={styles.error} role='alert'>
+        Could not load tasks: {error.message}
+      </p>
+    )
+  }
+
+  if (isFetching) {
+    return (
+      <div className={styles.loader} role='status' aria-label='Loading profile'>
+        <ClipLoader color='#4f46e5' size={40} />
+      </div>
+    )
   }
 
   return (
@@ -97,7 +119,7 @@ const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
 const mapStateToProps = ({ tasksList }) => tasksList
 
 const mapDispatchToProps = dispatch => ({
-  getTasks: () => dispatch(getTasksThunk()),
+  setTodos: tasks => dispatch(setTasks(tasks)),
   deleteTaskById: id => dispatch(deleteTask(id)),
   updateTaskById: (id, body) => dispatch(updateTask({ id, body }))
 })

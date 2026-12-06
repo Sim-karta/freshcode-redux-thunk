@@ -1,7 +1,16 @@
-import axios from 'axios'
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 
-const axiosInstance = axios.create({
-  baseURL: 'https://randomuser.me/api/'
+export const userApi = createApi({
+  reducerPath: 'userApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://randomuser.me/api'
+  }),
+  endpoints: builder => ({
+    getUser: builder.query({
+      query: () => '/',
+      transformResponse: ({ results }) => results[0]
+    })
+  })
 })
 
-export const getUser = () => axiosInstance.get()
+export const { useGetUserQuery } = userApi
