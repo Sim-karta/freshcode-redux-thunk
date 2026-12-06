@@ -4,11 +4,16 @@ import { connect } from 'react-redux'
 import { ClipLoader } from 'react-spinners'
 import { deleteTask, setTasks, updateTask } from '../task/model/tasksSlice'
 import styles from './TodoList.module.scss'
+import { useGetTasksQuery } from '../task/api/tasksApi'
 
 const TodoList = ({ tasks, setTodos, deleteTaskById, updateTaskById }) => {
+  const { data, isFetching, error } = useGetTasksQuery()
+
   useEffect(() => {
-    getTasks()
-  }, [])
+    if (data) {
+      setTodos(data)
+    }
+  }, [data])
 
   const [editingId, setEditingId] = useState(null)
   const [newBody, setNewBody] = useState('')
@@ -114,7 +119,7 @@ const TodoList = ({ tasks, setTodos, deleteTaskById, updateTaskById }) => {
 const mapStateToProps = ({ tasksList }) => tasksList
 
 const mapDispatchToProps = dispatch => ({
-  setTodos: () => dispatch(setTasks()),
+  setTodos: tasks => dispatch(setTasks(tasks)),
   deleteTaskById: id => dispatch(deleteTask(id)),
   updateTaskById: (id, body) => dispatch(updateTask({ id, body }))
 })
