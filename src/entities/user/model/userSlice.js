@@ -5,7 +5,7 @@ const USER_SLICE_NAME = 'user'
 
 const initialState = {
   user: {},
-  isFeatching: false,
+  isFetching: false,
   error: null
 }
 
@@ -28,16 +28,16 @@ const userSlice = createSlice({
   reducers: {},
   extraReducers: builder => {
     builder.addCase(getUserThunk.pending, state => {
-      state.isFeatching = true
+      state.isFetching = true
       state.error = null
     })
     builder.addCase(getUserThunk.fulfilled, (state, { payload }) => {
       state.user = payload
-      state.isFeatching = false
+      state.isFetching = false
     })
     builder.addCase(getUserThunk.rejected, (state, { payload }) => {
       state.error = payload
-      state.isFeatching = false
+      state.isFetching = false
     })
   }
 })
