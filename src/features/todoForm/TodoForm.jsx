@@ -6,7 +6,7 @@ import { connect } from 'react-redux'
 import { addTask } from '../../entities/task/model/tasksSlice'
 
 const TaskSchema = yup.object().shape({
-  body: yup
+  title: yup
     .string()
     .trim()
     .min(3, 'Занадто коротке завдання (мінімум 3 символи)')
@@ -15,14 +15,14 @@ const TaskSchema = yup.object().shape({
 })
 
 const TodoForm = ({ addNewTask }) => {
-  const handleSubmit = ({ body, deadline }, { resetForm }) => {
-    addNewTask({ body, deadline })
+  const handleSubmit = ({ title, deadline }, { resetForm }) => {
+    addNewTask({ title, deadline })
     resetForm()
   }
 
   return (
     <Formik
-      initialValues={{ body: '', deadline: '' }}
+      initialValues={{ title: '', deadline: '' }}
       validationSchema={TaskSchema}
       onSubmit={handleSubmit}
     >
@@ -38,7 +38,7 @@ const TodoForm = ({ addNewTask }) => {
           <Form className={styles.form}>
             <div className={styles.fieldGroup}>
               <Field
-                name='body'
+                name='title'
                 placeholder='Що треба зробити?'
                 className={bodyClassNames}
               />
