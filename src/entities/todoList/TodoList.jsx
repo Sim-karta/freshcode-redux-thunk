@@ -1,10 +1,18 @@
 import { useEffect, useState } from 'react'
 import classNames from 'classnames'
 import { connect } from 'react-redux'
-import styles from './TodoList.module.scss'
+import { ClipLoader } from 'react-spinners'
 import { deleteTask, getTasksThunk, updateTask } from '../task/model/tasksSlice'
+import styles from './TodoList.module.scss'
 
-const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
+const TodoList = ({
+  tasks,
+  isFetching,
+  error,
+  getTasks,
+  deleteTaskById,
+  updateTaskById
+}) => {
   useEffect(() => {
     getTasks()
   }, [])
@@ -17,6 +25,22 @@ const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
       return false
     }
     return new Date(deadline) < new Date()
+  }
+
+  if (error) {
+    return (
+      <p className={styles.error} role='alert'>
+        Could not load tasks: {error.message}
+      </p>
+    )
+  }
+
+  if (isFetching) {
+    return (
+      <div className={styles.loader} role='status' aria-label='Loading profile'>
+        <ClipLoader color='#4f46e5' size={40} />
+      </div>
+    )
   }
 
   return (
