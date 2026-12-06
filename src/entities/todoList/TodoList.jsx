@@ -1,10 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import classNames from 'classnames'
 import { connect } from 'react-redux'
 import styles from './TodoList.module.scss'
-import { deleteTask, updateTask } from '../task/model/tasksSlice'
+import { deleteTask, getTasksThunk, updateTask } from '../task/model/tasksSlice'
 
-const TodoList = ({ tasks, deleteTaskById, updateTaskById }) => {
+const TodoList = ({ tasks, getTasks, deleteTaskById, updateTaskById }) => {
+  useEffect(() => {
+    getTasks()
+  }, [])
+
   const [editingId, setEditingId] = useState(null)
   const [newBody, setNewBody] = useState('')
 
@@ -18,14 +22,14 @@ const TodoList = ({ tasks, deleteTaskById, updateTaskById }) => {
   return (
     <ul className={styles.list}>
       {tasks.map(task => {
-        const overdue = isOverdue(task.deadline, task.isDone)
+        const overdue = isOverdue(task.deadline, task.completed)
 
         const taskClassNames = classNames(styles.item, {
-          [styles.done]: task.isDone,
+          [styles.done]: task.completed,
           [styles.overdue]: overdue
         })
         const bodyClassNames = classNames(styles.taskText, {
-          [styles.taskTextDone]: task.isDone
+          [styles.taskTextDone]: task.completed
         })
         const deadlineClassNames = classNames(styles.taskDeadline, {
           [styles.deadlineOverdue]: overdue
@@ -37,20 +41,20 @@ const TodoList = ({ tasks, deleteTaskById, updateTaskById }) => {
               <input
                 type='checkbox'
                 className={styles.checkbox}
-                checked={task.isDone}
+                checked={task.completed}
                 onChange={({ target }) =>
-                  updateTaskById(task.id, { isDone: target.checked })
+                  updateTaskById(task.id, { completed: target.checked })
                 }
               />
               {editingId !== task.id ? (
                 <span
                   className={bodyClassNames}
                   onClick={() => {
-                    setNewBody(task.body)
+                    setNewBody(task.title)
                     setEditingId(task.id)
                   }}
                 >
-                  {task.body}
+                  {task.title}
                 </span>
               ) : (
                 <input
@@ -61,12 +65,12 @@ const TodoList = ({ tasks, deleteTaskById, updateTaskById }) => {
                     setNewBody(target.value)
                   }}
                   onBlur={() => {
-                    updateTaskById(task.id, { body: newBody })
+                    updateTaskById(task.id, { title: newBody })
                     setEditingId(null)
                   }}
                   onKeyDown={({ key }) => {
                     if (key === 'Enter') {
-                      updateTaskById(task.id, { body: newBody })
+                      updateTaskById(task.id, { title: newBody })
                       setEditingId(null)
                     }
                   }}
@@ -93,6 +97,7 @@ const TodoList = ({ tasks, deleteTaskById, updateTaskById }) => {
 const mapStateToProps = ({ tasksList }) => tasksList
 
 const mapDispatchToProps = dispatch => ({
+  getTasks: () => dispatch(getTasksThunk()),
   deleteTaskById: id => dispatch(deleteTask(id)),
   updateTaskById: (id, body) => dispatch(updateTask({ id, body }))
 })
